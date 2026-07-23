@@ -1,0 +1,6 @@
+{
+  "name": "Hook Studio Workspace",
+  "description": "Batch LinkedIn post generator with high-retention hooks, summaries, and AI visual prompts for Spatial Nomads and 3D tech leaders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
