@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { InputPanel } from './components/InputPanel';
 import { OutputPanel } from './components/OutputPanel';
+import { LinkedInAnalytics } from './components/LinkedInAnalytics';
 import { SettingsModal } from './components/SettingsModal';
 import { ExportModal } from './components/ExportModal';
 import { PostItem, GenerationOptions, ApiConfig } from './types';
@@ -9,6 +10,9 @@ import { SAMPLE_SPATIAL_NEWSFEED } from './data/samples';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
 
 export default function App() {
+  // Navigation View State
+  const [activeView, setActiveView] = useState<'workspace' | 'analytics'>('workspace');
+
   // Local Storage state hooks
   const [posts, setPosts] = useState<PostItem[]>(() => {
     try {
@@ -90,10 +94,8 @@ export default function App() {
   };
 
   const handleClearAll = () => {
-    if (window.confirm('Are you sure you want to clear all generated posts?')) {
-      setPosts([]);
-      showToast('Cleared workspace posts.');
-    }
+    setPosts([]);
+    showToast('Cleared all workspace posts.');
   };
 
   // Main LLM Batch Post Generation
@@ -239,36 +241,53 @@ export default function App() {
         postCount={posts.length}
         theme={theme}
         setTheme={setTheme}
+        activeView={activeView}
+        onViewChange={setActiveView}
       />
 
-      {/* Main Dual-Pane Workspace */}
-      <main className="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-61px)] overflow-hidden">
-        {/* Left Pane: Input & Controls (5 Cols on LG) */}
-        <div className="lg:col-span-5 h-[calc(100vh-61px)]">
-          <InputPanel
-            input={input}
-            setInput={setInput}
-            options={options}
-            setOptions={setOptions}
-            onGenerate={handleGeneratePosts}
-            isGenerating={isGenerating}
-            onLoadSample={handleLoadSample}
-          />
-        </div>
+      {/* Main Container */}
+      <main className="relative z-10 flex-1 min-h-[calc(100vh-61px)]">
+        {activeView === 'workspace' ? (
+          <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-61px)] overflow-hidden">
+            {/* Left Pane: Input & Controls (5 Cols on LG) */}
+            <div className="lg:col-span-5 h-[calc(100vh-61px)]">
+              <InputPanel
+                input={input}
+                setInput={setInput}
+                options={options}
+                setOptions={setOptions}
+                onGenerate={handleGeneratePosts}
+                isGenerating={isGenerating}
+                onLoadSample={handleLoadSample}
+              />
+            </div>
 
-        {/* Right Pane: Output & Batch Editor (7 Cols on LG) */}
-        <div className="lg:col-span-7 h-[calc(100vh-61px)]">
-          <OutputPanel
-            posts={posts}
-            onUpdatePost={handleUpdatePost}
-            onDeletePost={handleDeletePost}
-            onGenerateImage={handleGenerateImage}
-            onOpenExport={() => setIsExportOpen(true)}
-            onLoadSample={handleLoadSample}
-            isGenerating={isGenerating}
-            apiConfig={apiConfig}
-          />
-        </div>
+            {/* Right Pane: Output & Batch Editor (7 Cols on LG) */}
+            <div className="lg:col-span-7 h-[calc(100vh-61px)]">
+              <OutputPanel
+                posts={posts}
+                onUpdatePost={handleUpdatePost}
+                onDeletePost={handleDeletePost}
+                onGenerateImage={handleGenerateImage}
+                onOpenExport={() => setIsExportOpen(true)}
+                onLoadSample={handleLoadSample}
+                isGenerating={isGenerating}
+                apiConfig={apiConfig}
+              />
+            </div>
+          </div>
+        ) : (
+          <div className="max-w-7xl mx-auto px-4 py-8">
+            <LinkedInAnalytics
+              showToast={showToast}
+              onUseHookAsTemplate={(hookText) => {
+                setInput((prev) => `SOURCE TOP PERFORMING HOOK FOCUS:\n${hookText}\n\n${prev}`);
+                setActiveView('workspace');
+                showToast('Applied hook structure to input feed!');
+              }}
+            />
+          </div>
+        )}
       </main>
 
       {/* Modals */}

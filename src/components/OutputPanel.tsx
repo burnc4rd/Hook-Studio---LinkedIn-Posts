@@ -43,8 +43,9 @@ export const OutputPanel: React.FC<OutputPanelProps> = ({
     const activeHook = p.hooks[p.activeHookIndex] || '';
     return (
       activeHook.toLowerCase().includes(q) ||
-      p.summary.toLowerCase().includes(q) ||
-      p.soWhat.toLowerCase().includes(q) ||
+      (p.summary && p.summary.toLowerCase().includes(q)) ||
+      (p.soWhat && p.soWhat.toLowerCase().includes(q)) ||
+      (p.visualPrompt && p.visualPrompt.toLowerCase().includes(q)) ||
       p.hashtags.some((h) => h.toLowerCase().includes(q))
     );
   });
@@ -63,7 +64,7 @@ export const OutputPanel: React.FC<OutputPanelProps> = ({
             </span>
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
-            Select opening hooks, edit takeaways, and copy ready-to-publish LinkedIn content
+            Select 3 scroll-stopping hooks, copy hashtags & @spatialnomadsllc, and grab creative AI visual prompts
           </p>
         </div>
 

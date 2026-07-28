@@ -59,13 +59,25 @@ export const InputPanel: React.FC<InputPanelProps> = ({
             1. Source Content Feed
           </h2>
         </div>
-        <button
-          onClick={onLoadSample}
-          className="text-xs text-indigo-300 hover:text-indigo-200 font-semibold flex items-center gap-1 hover:underline transition-all"
-        >
-          <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-          Load Spatial Sample
-        </button>
+        <div className="flex items-center gap-3">
+          {input.trim().length > 0 && (
+            <button
+              type="button"
+              onClick={() => setInput('')}
+              className="text-xs text-red-400 hover:text-red-300 font-semibold flex items-center gap-1 hover:underline transition-all"
+              title="Clear source text input"
+            >
+              Clear Text
+            </button>
+          )}
+          <button
+            onClick={onLoadSample}
+            className="text-xs text-indigo-300 hover:text-indigo-200 font-semibold flex items-center gap-1 hover:underline transition-all"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+            Load Spatial Sample
+          </button>
+        </div>
       </div>
 
       {/* Main Source Textarea */}

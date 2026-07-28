@@ -19,22 +19,25 @@ export const ExportModal: React.FC<ExportModalProps> = ({
   if (!isOpen) return null;
 
   const generateMarkdown = () => {
-    let md = `# Hook Studio Workspace - Batch LinkedIn Content Export\n`;
-    md += `*Generated for Spatial Nomads & 3D Tech Leaders on ${new Date().toLocaleDateString()}*\n\n---\n\n`;
+    let md = `# Hook Studio Workspace - Batch Content Export\n`;
+    md += `*Generated for Spatial Nomads on ${new Date().toLocaleDateString()}*\n\n---\n\n`;
 
     posts.forEach((p, idx) => {
       const activeHook = p.hooks[p.activeHookIndex] || p.hooks[0] || '';
-      md += `## Post #${idx + 1}: ${p.title || 'Spatial News Item'}\n\n`;
+      let tags = p.hashtags || [];
+      if (!tags.some((t) => t.includes('@spatialnomadsllc'))) {
+        tags = [...tags, '@spatialnomadsllc'];
+      }
+      const hashtagsStr = tags.map((h) => (h.startsWith('#') || h.startsWith('@') ? h : `#${h}`)).join(' ');
+
+      md += `## Post #${idx + 1}\n\n`;
       md += `### Selected Hook\n> ${activeHook}\n\n`;
       md += `### All Hook Alternatives\n`;
       p.hooks.forEach((h, hIdx) => {
         md += `${hIdx + 1}. "${h}"\n`;
       });
-      md += `\n### Summary\n${p.summary}\n\n`;
-      md += `### So What (Leadership Takeaway)\n${p.soWhat}\n\n`;
-      if (p.sourceLink) md += `**Source Link:** ${p.sourceLink}\n\n`;
-      md += `**Hashtags:** ${p.hashtags.join(' ')}\n\n`;
-      md += `### AI Visual Prompt\n\`\`\`\n${p.visualPrompt}\n\`\`\`\n\n---\n\n`;
+      md += `\n**Hashtags & Tag:** ${hashtagsStr}\n\n`;
+      md += `### Creative AI Visual Prompt\n\`\`\`\n${p.visualPrompt}\n\`\`\`\n\n---\n\n`;
     });
 
     return md;
@@ -48,20 +51,19 @@ export const ExportModal: React.FC<ExportModalProps> = ({
     return posts
       .map((p, idx) => {
         const activeHook = p.hooks[p.activeHookIndex] || p.hooks[0] || '';
-        const hashtagsStr = p.hashtags.map((h) => (h.startsWith('#') ? h : `#${h}`)).join(' ');
-        const titleHeader = p.title ? `📌 ${p.title}\n\n` : '';
-        return `--- POST #${idx + 1} ---
+        let tags = p.hashtags || [];
+        if (!tags.some((t) => t.includes('@spatialnomadsllc'))) {
+          tags = [...tags, '@spatialnomadsllc'];
+        }
+        const hashtagsStr = tags.map((h) => (h.startsWith('#') || h.startsWith('@') ? h : `#${h}`)).join(' ');
+
+        return `--- ITEM #${idx + 1} ---
 ${activeHook}
 
-${titleHeader}SUMMARY:
-${p.summary}
+${hashtagsStr}
 
-💡 SO WHAT:
-${p.soWhat}
-
-${p.sourceLink ? `🔗 Source: ${p.sourceLink}\n\n` : ''}${hashtagsStr}
-
-@spatialnomadsllc`;
+Creative AI Visual Prompt:
+${p.visualPrompt}`;
       })
       .join('\n\n========================================\n\n');
   };

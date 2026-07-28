@@ -35,6 +35,22 @@ export interface GenerationOptions {
   mode: BatchMode;
 }
 
+export interface LinkedInPostAnalytics {
+  id: string;
+  postTitle: string;
+  hookText: string;
+  publishDate: string;
+  impressions: number;
+  engagements: number;
+  reactions: number;
+  comments: number;
+  reposts: number;
+  clicks: number;
+  engagementRate: number; // e.g. 4.85 for 4.85%
+  postUrl?: string;
+  contentType?: 'article' | 'text' | 'image' | 'video';
+}
+
 export interface ApiConfig {
   provider: 'gemini-server' | 'openrouter' | 'openai';
   customApiKey?: string;
